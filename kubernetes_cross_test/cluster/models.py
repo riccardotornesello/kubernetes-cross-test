@@ -1,11 +1,8 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from kubernetes_cross_test.input.models import ClusterConfig
-
+from kubernetes_cross_test.input.models import ClusterConfig
 from kubernetes_cross_test.kubernetes.nodes import Node, get_nodes
 from kubernetes_cross_test.kubernetes.pods import (
     Pod,

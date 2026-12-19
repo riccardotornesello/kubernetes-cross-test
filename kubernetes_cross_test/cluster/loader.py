@@ -1,7 +1,4 @@
-from typing import TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from kubernetes_cross_test.input.models import RootConfig
+from kubernetes_cross_test.input.models import RootConfig
 
 from .models import Cluster
 
