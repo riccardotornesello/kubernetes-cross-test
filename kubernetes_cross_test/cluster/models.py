@@ -1,15 +1,20 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Iterator
-
-from utils.kubernetes.nodes import Node, get_nodes
-from utils.kubernetes.pods import Pod, get_pods, get_local_offloaded_pods
-from utils.kubernetes.services import Service, get_services
-from utils.kubernetes.remapped_cidrs import get_remapped_cidrs
-from utils.network import remap_ip
+from collections.abc import Iterator
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from input import ClusterConfig, RootConfig
+    from kubernetes_cross_test.input.models import ClusterConfig
+
+from kubernetes_cross_test.kubernetes.nodes import Node, get_nodes
+from kubernetes_cross_test.kubernetes.pods import (
+    Pod,
+    get_local_offloaded_pods,
+    get_pods,
+)
+from kubernetes_cross_test.kubernetes.remapped_cidrs import get_remapped_cidrs
+from kubernetes_cross_test.kubernetes.services import Service, get_services
+from kubernetes_cross_test.network.utils import remap_ip
 
 # Label of the virtual nodes created by Liqo
 VIRTUAL_NODE_LABEL = ("liqo.io/type", "virtual-node")
@@ -191,18 +196,3 @@ class Cluster:
 
 def _name(cluster: str | Cluster) -> str:
     return cluster.name if isinstance(cluster, Cluster) else cluster
-
-
-def load_clusters(config: RootConfig, fetch: bool = True) -> dict[str, Cluster]:
-    """
-    Clusters of a validated configuration, keyed by name.
-
-    Args:
-        config (RootConfig): The validated configuration.
-        fetch (bool, optional): Whether to fetch their state. Defaults to True.
-    """
-    clusters = {c.name: Cluster.from_config(c) for c in config.clusters}
-    if fetch:
-        for cluster in clusters.values():
-            cluster.fetch()
-    return clusters

@@ -1,7 +1,8 @@
 import json
 import sys
-from output import print_results
+
 from clusters import Cluster
+from output import print_results
 from tests.types import TestEntity
 
 if __name__ == "__main__":

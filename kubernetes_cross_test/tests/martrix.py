@@ -1,7 +1,6 @@
-from clusters import Cluster
-from input import TestConfig
-from resources.test import TestResource
-from .types import TestEntity
+from kubernetes_cross_test.cluster.models import Cluster
+
+from .models import TestEntity
 
 
 def generate_test_matrix(
@@ -59,10 +58,3 @@ def generate_test_matrix(
     destinations = pods + services + [internet, nameserver]
 
     return sources, destinations
-
-
-def generate_test_suite(
-    tests: list[TestConfig], clusters: dict[str, Cluster]
-) -> list[tuple[str, list[TestResource]]]:
-    """Name and resources of each test case."""
-    return [(test.name, test.build_resources(clusters)) for test in tests]

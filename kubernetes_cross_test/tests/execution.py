@@ -3,8 +3,9 @@ import dataclasses
 
 from tqdm import tqdm
 
-from clusters import Cluster
-from tests.types import Test, TestEntity
+from kubernetes_cross_test.cluster.models import Cluster
+
+from .models import Test, TestEntity
 
 
 def run_tests(

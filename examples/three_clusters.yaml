@@ -19,6 +19,3 @@ clusters:
       - name: "nlv"
       - name: "nov"
       - name: "nor-rome"
-
-tests:
-  - name: Default

@@ -1,6 +1,7 @@
 from tabulate import tabulate
-from clusters import Cluster
-from tests.execution import Test, TestEntity
+
+from kubernetes_cross_test.cluster.models import Cluster
+from kubernetes_cross_test.tests.execution import Test, TestEntity
 
 
 def format_header_color(destination: TestEntity, clusters: dict[str, Cluster]) -> str:

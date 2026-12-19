@@ -11,6 +11,3 @@ clusters:
     namespaces:
       - name: "nlm"
       - name: "nor-rome"
-
-tests:
-  - name: Default

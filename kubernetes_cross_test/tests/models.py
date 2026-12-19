@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from typing import Literal
-from .suite import test_suite
 
+from .suite import test_suite
 
 TestType = Literal["ping", "curl", "nslookup"]
 
